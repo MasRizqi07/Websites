@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITATS — ClassRoom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">ITATS<span class="logo-accent">class</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Tugas</a>
+        <a href="#" class="nav-link">Jadwal</a>
+        <a href="#" class="nav-link">Nilai</a>
+      </div>
+      <div class="nav-actions">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifikasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge">3</span>
+        </button>
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar">R</div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+              <div class="avatar sm">R</div>
+              <div>
+                <div class="dropdown-name">Rizqi</div>
+                <div class="dropdown-role">Mahasiswa TI</div>
+              </div>
+            </div>
+            <hr class="dropdown-divider"/>
+            <a href="#" class="dropdown-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profil
+            </a>
+            <a href="#" class="dropdown-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              Pengaturan
+            </a>
+            <a href="#" class="dropdown-item danger">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Semester Genap 2025/2026
+      </div>
+      <h1 class="hero-title">
+        Selamat datang,<br />
+        <span class="hero-name" id="heroName">Rizqi</span>
+        <span class="hero-wave">👋</span>
+      </h1>
+      <p class="hero-sub">Kamu terdaftar di <strong>9 mata kuliah</strong> semester ini. Semangat, masih 0 tugas pending!</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">9</span>
+          <span class="stat-label">Mata Kuliah</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">20</span>
+          <span class="stat-label">Total SKS</span>
+        </div>
+        <div class="stat-pill green">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Tugas Pending</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">89%</span>
+          <span class="stat-label">Kehadiran</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENSI HARI INI -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Presensi Hari Ini</h2>
+          <p class="section-sub">Selasa, 10 Maret 2026</p>
+        </div>
+        <span class="section-badge live">
+          <span class="pulse-dot green"></span> Live
+        </span>
+      </div>
+
+      <div class="presensi-card">
+        <div class="presensi-left">
+          <div class="presensi-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="presensi-matkul">Rekayasa Perangkat Lunak</div>
+            <div class="presensi-meta">
+              <span class="tag">Kelas P</span>
+              <span class="tag blue">Materi</span>
+            </div>
+          </div>
+        </div>
+        <div class="presensi-center">
+          <div class="time-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            10:50 – 11:40
+          </div>
+          <div class="countdown-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Batas presensi: <span id="countdown" class="countdown-text">23:00</span>
+          </div>
+        </div>
+        <div class="presensi-right">
+          <button class="btn-presensi done" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Sudah Presensi
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <section class="section-block">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label class="filter-label">Tahun Ajaran</label>
+          <div class="select-wrap">
+            <select class="filter-select" id="filterTahun">
+              <option>2025-2026 Genap</option>
+              <option>2025-2026 Ganjil</option>
+              <option>2024-2025 Genap</option>
+            </select>
+            <svg class="select-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Kategori</label>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Semua</button>
+            <button class="filter-tab" data-filter="praktikum">Praktikum</button>
+            <button class="filter-tab" data-filter="teori">Teori</button>
+          </div>
+        </div>
+        <div class="filter-group ml-auto">
+          <label class="filter-label">Tampilan</label>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridView" aria-label="Grid view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="listView" aria-label="List view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATA KULIAH LIST -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Mata Kuliah</h2>
+        <span class="count-badge">9 Kelas</span>
+      </div>
+      <div class="matkul-grid" id="matkulGrid">
+
+        <!-- Card 1 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #6366f1;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div class="card-sks"><span>2</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Bahasa Internasional 2</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Chyntia Heru Woro Prastiwi
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>29 Mhs</span>
+              <span class="meta-chip accent">Kelas P1</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H2202
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Jumat, 08:00 – 09:40
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #ec4899;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="card-sks"><span>2</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Interaksi Manusia dan Komputer</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Anwar Sodik
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>32 Mhs</span>
+              <span class="meta-chip accent">Kelas P</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H2204
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Senin, 14:20 – 16:00
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #f59e0b;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+            </div>
+            <div class="card-sks"><span>3</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Matematika Diskrit</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Rinci Kembang Hapsari
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>29 Mhs</span>
+              <span class="meta-chip accent">Kelas P</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H2203
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Senin, 08:00 – 10:30
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #10b981;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="card-sks"><span>2</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pendidikan Agama Islam</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Moch. Kalam Mollah
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>36 Mhs</span>
+              <span class="meta-chip accent">Kelas R</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H1204
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Kamis, 08:00 – 09:40
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="matkul-card" data-type="praktikum" data-aos>
+          <div class="card-header" style="--card-color: #06b6d4;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="card-sks"><span>1</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Praktikum Sistem Operasi</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Andy Rachman
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>40 Mhs</span>
+              <span class="meta-chip accent">Kelas X</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                [P] G2
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Sabtu, 08:50 – 09:40
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="matkul-card" data-type="praktikum" data-aos>
+          <div class="card-header" style="--card-color: #a855f7;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #a855f7, #6366f1);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="card-sks"><span>1</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Praktikum Struktur Data</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Tutuk Indriyani
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>40 Mhs</span>
+              <span class="meta-chip accent">Kelas X</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                [P] G2
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Sabtu, 08:00 – 08:50
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #f43f5e;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #f43f5e, #fb923c);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+            </div>
+            <div class="card-sks"><span>3</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Rekayasa Perangkat Lunak</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Rahmi Rizkiana Putri
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>30 Mhs</span>
+              <span class="meta-chip accent">Kelas P</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H2204
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Selasa, 10:50 – 13:20
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #3b82f6;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div class="card-sks"><span>3</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Sistem Operasi</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Gusti Eka Yuliastuti
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>35 Mhs</span>
+              <span class="meta-chip accent">Kelas P</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H1203
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Rabu, 08:00 – 10:30
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="matkul-card" data-type="teori" data-aos>
+          <div class="card-header" style="--card-color: #84cc16;">
+            <div class="card-icon-wrap" style="background: linear-gradient(135deg, #84cc16, #10b981);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="card-sks"><span>3</span> SKS</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Struktur Data</h3>
+            <div class="card-dosen">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Tutuk Indriyani
+            </div>
+            <div class="card-meta-row">
+              <span class="meta-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>35 Mhs</span>
+              <span class="meta-chip accent">Kelas P</span>
+            </div>
+            <div class="card-schedule">
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                H1203
+              </div>
+              <div class="schedule-row">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Rabu, 10:50 – 13:20
+              </div>
+            </div>
+            <div class="card-status ok">
+              <span class="status-dot"></span>0 tugas aktif
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-goto">Pergi ke Kelas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL MINGGU INI -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Jadwal Minggu Ini</h2>
+      </div>
+      <div class="schedule-grid">
+        <div class="schedule-day">
+          <div class="day-label">Sen</div>
+          <div class="day-slots">
+            <div class="slot" style="--slot-color: #f59e0b;">
+              <div class="slot-time">08:00</div>
+              <div class="slot-name">Mat. Diskrit</div>
+            </div>
+            <div class="slot" style="--slot-color: #ec4899;">
+              <div class="slot-time">14:20</div>
+              <div class="slot-name">IMK</div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-day today">
+          <div class="day-label">Sel <span class="today-tag">Hari ini</span></div>
+          <div class="day-slots">
+            <div class="slot active" style="--slot-color: #f43f5e;">
+              <div class="slot-time">10:50</div>
+              <div class="slot-name">RPL</div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-day">
+          <div class="day-label">Rab</div>
+          <div class="day-slots">
+            <div class="slot" style="--slot-color: #3b82f6;">
+              <div class="slot-time">08:00</div>
+              <div class="slot-name">Sis. Operasi</div>
+            </div>
+            <div class="slot" style="--slot-color: #84cc16;">
+              <div class="slot-time">10:50</div>
+              <div class="slot-name">Struktur Data</div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-day">
+          <div class="day-label">Kam</div>
+          <div class="day-slots">
+            <div class="slot" style="--slot-color: #10b981;">
+              <div class="slot-time">08:00</div>
+              <div class="slot-name">Pend. Agama</div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-day">
+          <div class="day-label">Jum</div>
+          <div class="day-slots">
+            <div class="slot" style="--slot-color: #6366f1;">
+              <div class="slot-time">08:00</div>
+              <div class="slot-name">Bhs. Intl 2</div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-day">
+          <div class="day-label">Sab</div>
+          <div class="day-slots">
+            <div class="slot" style="--slot-color: #06b6d4;">
+              <div class="slot-time">08:00</div>
+              <div class="slot-name">Prkt. Str. Data</div>
+            </div>
+            <div class="slot" style="--slot-color: #06b6d4;">
+              <div class="slot-time">08:50</div>
+              <div class="slot-name">Prkt. Sis. Op</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon">⬡</span>
+            <span>ITATS<span class="logo-accent">class</span></span>
+          </div>
+          <p class="footer-tagline">Platform Akademik Digital<br/>Institut Teknologi Adhi Tama Surabaya</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-heading">F. Teknologi Industri</div>
+          <a href="#" class="footer-link">Teknik Mesin</a>
+          <a href="#" class="footer-link">Teknik Industri</a>
+          <a href="#" class="footer-link">Teknik Kimia</a>
+          <a href="#" class="footer-link">Teknik Pertambangan</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-heading">F. Teknik Sipil & Perencanaan</div>
+          <a href="#" class="footer-link">Teknik Sipil</a>
+          <a href="#" class="footer-link">Arsitektur</a>
+          <a href="#" class="footer-link">Teknik Lingkungan</a>
+          <a href="#" class="footer-link">Desain Produk</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-heading">F. Teknik Elektro & TI</div>
+          <a href="#" class="footer-link">Teknik Elektro</a>
+          <a href="#" class="footer-link">Teknik Informatika</a>
+          <a href="#" class="footer-link">Sistem Informasi</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ITATS All rights reserved</span>
+        <span>Developed by <strong>PSI ITATS</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
